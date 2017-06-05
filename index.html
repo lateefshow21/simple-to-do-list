@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>To-Do List</title>
+  <style>
+    body { background: #dfe4ea; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0; }
+    .todo { width: 300px; background: white; border-radius: 16px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd; margin-bottom: 10px; }
+    .task { display: flex; justify-content: space-between; padding: 8px; borderAssembler: 1px solid #eee; margin: 5px 0; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="todo">
+    <h3>To-Do List</h3>
+    <input type="text" id="task" placeholder="Add task..." onkeypress="if(event.key==='Enter') add()">
+    <div id="list"></div>
+  </div>
+  <script>
+    function add() {
+      const val = document.getElementById('task').value.trim();
+      if(!val) return;
+      const div = document.createElement('div');
+      div.className = 'task';
+      div.innerHTML = `${val} <span onclick="this.parentElement.remove()">x</span>`;
+      document.getElementById('list').appendChild(div);
+      document.getElementById('task').value = '';
+    }
+  </script>
+</body>
+</html>
